@@ -1,0 +1,13 @@
+# Personal records and the password, never pushed
+/data.json
+/added.json
+/password.txt
+/backups/
+.added.lock
+.window.lock
+.*.tmp
+
+# Built program: app/build.sh
+/cuzdone
+/gider-takip
+/app/target/

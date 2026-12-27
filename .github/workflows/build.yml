@@ -1,0 +1,80 @@
+# Tests, builds and really starts Cuzdone on Linux, Windows and macOS. A v* tag also publishes the files as a release.
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths-ignore: ["site/**", "*.md"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev xvfb
+      - run: rustup update stable && rustup default stable
+      - run: |
+          set -o pipefail   # show the reason of a failed test on the summary page too
+          cargo test --locked --manifest-path app/Cargo.toml 2>&1 | tee test.log || { grep -A2 -E "panicked|^error" test.log | head -20 | sed 's/^/::error::/'; exit 1; }
+      - run: cargo build --locked --release --manifest-path app/Cargo.toml
+      - run: xvfb-run -a dbus-run-session -- app/smoke.sh app/target/release/cuzdone
+      - name: Package
+        run: |
+          V=$(sed -n 's/^version = "\(.*\)"/\1/p' app/Cargo.toml | head -1); mkdir -p out
+          R=pkg; install -Dm755 app/target/release/cuzdone $R/usr/bin/cuzdone
+          install -Dm644 app/cuzdone.desktop $R/usr/share/applications/cuzdone.desktop
+          install -Dm644 app/cuzdone.svg $R/usr/share/icons/hicolor/scalable/apps/cuzdone-wallet.svg
+          install -Dm644 LICENSE $R/usr/share/doc/cuzdone/copyright
+          tar czf out/cuzdone-linux-x64.tar.gz --owner=0 --group=0 -C $R/usr .
+          mkdir $R/DEBIAN; printf '%s\n' "Package: cuzdone" "Version: $V" "Architecture: amd64" "Section: misc" "Priority: optional" "Depends: libwebkit2gtk-4.1-0, libgtk-3-0" \
+            "Maintainer: onlinecs <acacardev@gmail.com>" "Homepage: https://cuzdone.onlinecs.org" "Description: A simple monthly expense table" > $R/DEBIAN/control
+          dpkg-deb --root-owner-group --build $R out/cuzdone-linux-x64.deb
+      - uses: actions/upload-artifact@v7
+        with: { name: linux, path: out/* }
+  windows:
+    runs-on: windows-latest
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup update stable && rustup default stable
+      - run: |
+          set -o pipefail   # show the reason of a failed test on the summary page too
+          cargo test --locked --manifest-path app/Cargo.toml 2>&1 | tee test.log || { grep -A2 -E "panicked|^error" test.log | head -20 | sed 's/^/::error::/'; exit 1; }
+      - run: cargo build --locked --release --manifest-path app/Cargo.toml
+        env: { RUSTFLAGS: "-C target-feature=+crt-static" }
+      - run: app/smoke.sh app/target/release/cuzdone.exe
+      - run: mkdir out && cp app/target/release/cuzdone.exe out/Cuzdone-windows-x64.exe
+      - uses: actions/upload-artifact@v7
+        with: { name: windows, path: out/* }
+  macos:
+    runs-on: macos-26-intel   # the program is built for both, Apple silicon machines are often not available
+    env: { MACOSX_DEPLOYMENT_TARGET: "11.0" }
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup update stable && rustup default stable && rustup target add x86_64-apple-darwin aarch64-apple-darwin
+      - run: |
+          set -o pipefail   # show the reason of a failed test on the summary page too
+          cargo test --locked --manifest-path app/Cargo.toml 2>&1 | tee test.log || { grep -A2 -E "panicked|^error" test.log | head -20 | sed 's/^/::error::/'; exit 1; }
+      - run: |
+          for t in x86_64 aarch64; do cargo build --locked --release --manifest-path app/Cargo.toml --target $t-apple-darwin; done
+          mkdir -p dmg out; lipo -create app/target/*-apple-darwin/release/cuzdone -output cuzdone
+          app/macos-app.sh "$PWD/cuzdone" "$PWD/dmg"
+      - run: app/smoke.sh dmg/Cuzdone.app/Contents/MacOS/cuzdone
+      - run: ln -s /Applications dmg/Applications && hdiutil create -volname Cuzdone -srcfolder dmg -format UDZO out/Cuzdone-macos.dmg
+      - uses: actions/upload-artifact@v7
+        with: { name: macos, path: out/* }
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, windows, macos]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { path: out, merge-multiple: true }
+      - run: cd out && sha256sum * > SHA256SUMS && { gh release upload "$GITHUB_REF_NAME" * --clobber --repo "$GITHUB_REPOSITORY" || gh release create "$GITHUB_REF_NAME" * --repo "$GITHUB_REPOSITORY" --title "Cuzdone $GITHUB_REF_NAME" --generate-notes; }
+        env: { GH_TOKEN: "${{ github.token }}" }

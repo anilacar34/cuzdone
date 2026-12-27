@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr" data-tema="/*THEME*/"><head><meta charset="utf-8"><title>Cuzdone</title>
+<style>
+/* Same colours as the themes in index.html */
+:root { color-scheme: light dark; --page: light-dark(hsl(255 35% 97%), hsl(255 12% 10%)); --glow: light-dark(#e2d8ff, #2c2348); --bg: light-dark(#fff, hsl(255 11% 14%)); --side: light-dark(hsl(255 30% 97.5%), hsl(255 11% 17%));
+  --line: light-dark(hsl(255 22% 88%), hsl(255 10% 27%)); --text: light-dark(hsl(255 18% 17%), hsl(255 12% 88%)); --muted: light-dark(hsl(255 9% 42%), hsl(255 9% 67%)); --accent: light-dark(#7049d6, #a68af9); --on: light-dark(#fff, #1b1430); --bad: light-dark(#c02626, #ff8a8a); }
+[data-tema=lilaacik] { color-scheme: light; } [data-tema=lilakoyu] { color-scheme: dark; }
+[data-tema=beyaz] { color-scheme: light; --page: #f5f6f8; --glow: #c1d2ef; --bg: #ffffff; --side: #fafafb; --line: #e4e4e5; --text: #1c2026; --muted: #646c78; --accent: #2e6bd5; --on: #ffffff; }
+[data-tema=sis] { color-scheme: light; --page: #e6e9ef; --glow: #cdbced; --bg: #eff1f5; --side: #eaedf2; --line: #dbdde4; --text: #484b64; --muted: #5f6279; --accent: #853ae8; --on: #ffffff; }
+[data-tema=nane] { color-scheme: light; --page: #eef6f1; --glow: #b5d7c9; --bg: #fbfefc; --side: #f4faf6; --line: #e0e6e3; --text: #1b3328; --muted: #557062; --accent: #127e56; --on: #ffffff; }
+[data-tema=kayisi] { color-scheme: light; --page: #f7efe4; --glow: #e2c7b3; --bg: #fffcf7; --side: #fbf5ed; --line: #e7e3de; --text: #3a2f25; --muted: #766454; --accent: #a65428; --on: #ffffff; }
+[data-tema=kraft] { color-scheme: light; --page: #f5efe6; --glow: #d9c8b7; --bg: #fffcf7; --side: #faf5ee; --line: #e6e2dc; --text: #2b211a; --muted: #6b5847; --accent: #8a5a33; --on: #ffffff; }
+[data-tema=solarized] { color-scheme: light; --page: #f2ebd6; --glow: #c0cbc6; --bg: #fdf6e3; --side: #f7f0dc; --line: #e6e2d2; --text: #3d4f55; --muted: #57686c; --accent: #30709a; --on: #ffffff; }
+[data-tema=safak] { color-scheme: light; --page: #f2e9e1; --glow: #d7c4c6; --bg: #faf4ed; --side: #f6eee6; --line: #e5dfdd; --text: #4a4667; --muted: #666281; --accent: #8a5b7a; --on: #ffffff; }
+[data-tema=gul] { color-scheme: light; --page: #fbeaf1; --glow: #eabcce; --bg: #fffafc; --side: #fdf1f6; --line: #e7e0e3; --text: #3b1f2c; --muted: #825d6c; --accent: #bb386c; --on: #ffffff; }
+[data-tema=gece] { color-scheme: dark; --page: #0e1320; --glow: #2a385a; --bg: #151c2c; --side: #1f2636; --line: #2e3544; --text: #e4e9f5; --muted: #8c97b0; --accent: #7aa2ff; --on: #121826; }
+[data-tema=siyah] { color-scheme: dark; --page: #000000; --glow: #143242; --bg: #0b0b0c; --side: #161617; --line: #262626; --text: #e8e8e8; --muted: #8a8a8f; --accent: #4cc2ff; --on: #0b1d26; }
+[data-tema=grafit] { color-scheme: dark; --page: #17191e; --glow: #293b58; --bg: #1e2127; --side: #282b31; --line: #36393f; --text: #e3e6eb; --muted: #9199a5; --accent: #5b9cff; --on: #0e1726; }
+[data-tema=ceviz] { color-scheme: dark; --page: #1f1a16; --glow: #553921; --bg: #27211b; --side: #312b25; --line: #3f3932; --text: #efe6da; --muted: #a8978a; --accent: #f0913f; --on: #241609; }
+[data-tema=murdum] { color-scheme: dark; --page: #191118; --glow: #4f3142; --bg: #231821; --side: #2d222b; --line: #3c313a; --text: #f1e6ee; --muted: #a8919f; --accent: #e78bb9; --on: #23151c; }
+[data-tema=midnight] { color-scheme: dark; --page: #16161e; --glow: #303a56; --bg: #1f2030; --side: #27283a; --line: #323448; --text: #c0caf5; --muted: #8c94bb; --accent: #7aa2f7; --on: #121825; }
+[data-tema=nord] { color-scheme: dark; --page: #262b35; --glow: #3f525d; --bg: #2e3440; --side: #373d49; --line: #444a55; --text: #e5e9f0; --muted: #a5aebe; --accent: #88c0d0; --on: #141d1f; }
+[data-tema=dracula] { color-scheme: dark; --page: #1f2029; --glow: #483e5f; --bg: #282a36; --side: #32343f; --line: #41434d; --text: #f8f8f2; --muted: #9aa0c0; --accent: #bd93f9; --on: #1c1625; }
+[data-tema=gruvbox] { color-scheme: dark; --page: #1d2021; --glow: #564925; --bg: #282828; --side: #32312f; --line: #3f3d39; --text: #ebdbb2; --muted: #ab9c86; --accent: #fabd2f; --on: #261c07; }
+[data-tema=mocha] { color-scheme: dark; --page: #14141f; --glow: #443a57; --bg: #1e1e2e; --side: #272738; --line: #333446; --text: #cdd6f4; --muted: #9399b2; --accent: #cba6f7; --on: #1e1925; }
+[data-tema=karanlik] { color-scheme: dark; --page: #0f1012; --glow: #16303a; --bg: #18191c; --side: #202226; --line: #34373e; --text: #e4e5e8; --muted: #9a9ea8; --accent: #5ec4e8; --on: #0b1d24; }
+[data-tema=orman] { color-scheme: light; --page: #eef3ec; --glow: #cfe5d2; --bg: #fdfefb; --side: #f3f7f0; --line: #cfdccb; --text: #1f2d23; --muted: #55675a; --accent: #2f7a4f; --on: #fff; }
+[data-tema=gunbatimi] { color-scheme: light; --page: #fdf1e9; --glow: #ffd3b8; --bg: #fffcf9; --side: #fdf4ed; --line: #ecd2c0; --text: #3a241c; --muted: #7d5f52; --accent: #c4472b; --on: #fff; }
+[data-tema=cam] { color-scheme: light; --page: #dfe6fb; --glow: #f6bfe6; --bg: rgb(255 255 255 / .6); --side: rgb(255 255 255 / .6); --line: rgb(80 90 160 / .25); --text: #1d2140; --muted: #474d70; --accent: #4a56d8; --on: #fff; }
+* { box-sizing: border-box; }
+body { display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 20px; font: 15px/1.5 system-ui, sans-serif; color: var(--text);
+  background: radial-gradient(620px 460px at 50% 42%, var(--glow), transparent) var(--page); }
+form { width: min(360px, 100%); padding: 36px 32px 20px; text-align: center; background: var(--bg); border: 1px solid var(--line); border-radius: 24px;
+  box-shadow: 0 24px 64px light-dark(hsl(255 40% 30% / .14), #0007); animation: appear .3s ease-out; }
+form > svg { display: block; width: 76px; height: 76px; margin: 0 auto 14px; filter: drop-shadow(0 8px 16px #5a35bd40); }
+h1 { margin: 0; font-size: 24px; line-height: 1.3; font-weight: 650; letter-spacing: -.015em; }
+label { display: block; margin: 2px 0 22px; color: var(--muted); }
+.field { position: relative; }
+input { width: 100%; height: 48px; padding: 0 48px; font: inherit; font-size: 16px; text-align: center; color: inherit; background: var(--side); border: 1px solid var(--line); border-radius: 13px; }
+input::-webkit-caps-lock-indicator { visibility: hidden !important; width: 0 !important; }   /* WebKit draws an arrow while Caps Lock is on; the line below says it instead */
+#error.caps { color: var(--muted); }
+input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.wrong input { outline-color: var(--bad); }
+#eye { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; color: var(--muted); background: none; border: 0; border-radius: 9px; cursor: pointer; }
+#eye:hover, #eye[aria-pressed=true] { color: var(--accent); }
+#eye svg { width: 20px; height: 20px; } #eye[aria-pressed=true] .slash { display: none; }
+#unlock { width: 100%; height: 48px; margin-top: 10px; font: inherit; font-weight: 600; color: var(--on); background: var(--accent); border: 0; border-radius: 13px; cursor: pointer; transition: filter .15s ease; }
+#unlock:hover { filter: brightness(1.08); } #unlock:disabled { opacity: .6; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#error { min-height: 22px; margin: 12px 0 0; font-size: 14px; color: var(--bad); overflow-wrap: anywhere; }
+.shake { animation: shake .3s ease; }
+@keyframes appear { from { opacity: 0; transform: translateY(10px); } }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style></head><body>
+<form id="form">
+  <!--LOGO-->
+  <h1>Cuzdone</h1>
+  <label for="password">Açmak için şifreni yaz</label>
+  <div class="field">
+    <input id="password" type="password" autocomplete="off" autofocus aria-describedby="error">
+    <button type="button" id="eye" aria-label="Şifreyi göster" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 20 20 4"/></svg></button>
+  </div>
+  <button id="unlock">Aç</button>
+  <p id="error" role="alert"></p>
+</form>
+<script>
+/*LANGUAGE*/
+const $ = id => document.getElementById(id);
+if (LANG === "en") {
+  document.documentElement.lang = "en";
+  document.querySelector("label").textContent = "Enter your password to open"; $("unlock").textContent = "Open"; $("eye").setAttribute("aria-label", "Show password");
+}
+window.cuzdoneReload = () => {};   // a row arriving meanwhile must not erase the typed password
+window.cuzdoneWrong = m => {
+  $("error").textContent = translate(m); $("error").classList.remove("caps"); $("unlock").disabled = false; $("form").classList.add("wrong");
+  document.querySelector(".field").classList.add("shake"); $("password").select(); $("password").focus();
+};
+document.querySelector(".field").onanimationend = e => e.currentTarget.classList.remove("shake");
+$("password").oninput = () => { if (!$("error").classList.contains("caps")) $("error").textContent = ""; $("form").classList.remove("wrong"); };
+$("eye").onclick = () => {
+  const open = $("password").type === "password";
+  $("password").type = open ? "text" : "password"; $("eye").setAttribute("aria-pressed", open); $("password").focus();
+};
+$("form").onsubmit = e => {
+  e.preventDefault();
+  if (!$("password").value || $("unlock").disabled) return;
+  $("unlock").disabled = true;
+  window.ipc.postMessage("unlock:" + $("password").value);
+};
+// Caps Lock is told in words, unless an error is shown
+const showCaps = e => {
+  const on = e.getModifierState?.("CapsLock"), line = $("error"); if (line.textContent && !line.classList.contains("caps")) return;
+  line.textContent = on ? (LANG === "en" ? "Caps Lock is on" : "Caps Lock açık") : ""; line.classList.toggle("caps", !!on);
+};
+for (const type of ["keydown", "keyup", "mousedown"]) addEventListener(type, showCaps);
+$("password").focus();
+</script></body></html>

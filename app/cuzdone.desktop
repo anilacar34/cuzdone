@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Cuzdone
+Comment=Monthly expense table
+Comment[tr]=Aylık harcama tablosu
+Exec=cuzdone
+Icon=cuzdone-wallet
+Categories=Office;Finance;
+StartupWMClass=cuzdone
+StartupNotify=true
+Keywords=expense;budget;wallet;gider;harcama;cüzdan;
